@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# check-vat-v2
 
-## Getting Started
+Bulk VAT status checker for Polish companies, built with Next.js (App Router), TypeScript and Tailwind CSS and exported as a fully static site.
 
-First, run the development server:
+Paste a list of NIP numbers, pick a date and the app shows whether each company was an active VAT taxpayer on that day. Data comes from the public [White List of VAT taxpayers](https://wl-api.mf.gov.pl) (Biała lista podatników VAT) run by the Polish Ministry of Finance, queried directly from the browser.
+
+## Development
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run lint
+npm run build   # static export to ./out
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Structure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+app/          # root layout, page and global styles (theme tokens)
+components/   # VAT checker form, results table and status badges
+lib/          # NIP parsing and validation, White List API client, date helpers
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## How it works
 
-## Learn More
+- The input is split on whitespace, commas and semicolons; dashes are stripped and duplicates removed.
+- Each NIP is validated with its checksum digit first, so invalid numbers never reach the API.
+- Valid NIPs are sent in batches of 30 (the API limit per request), one batch at a time.
+- Results keep the input order and are summarized by status.
 
-To learn more about Next.js, take a look at the following resources:
+## Deployment
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`output: "export"` in `next.config.ts` produces a static site in `out/`, ready for any static host.
