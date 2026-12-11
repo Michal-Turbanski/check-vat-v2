@@ -2,6 +2,8 @@
 
 Bulk VAT status checker for Polish companies, built with Next.js (App Router), TypeScript and Tailwind CSS and exported as a fully static site.
 
+**Live:** https://sprawdz-vat.michalturbanski.pl
+
 Paste a list of NIP numbers, pick a date and the app shows whether each company was an active VAT taxpayer on that day. Data comes from the public [White List of VAT taxpayers](https://wl-api.mf.gov.pl) (Biała lista podatników VAT) run by the Polish Ministry of Finance, queried directly from the browser.
 
 ## Development
@@ -30,4 +32,4 @@ lib/          # NIP parsing and validation, White List API client, date helpers
 
 ## Deployment
 
-`output: "export"` in `next.config.ts` produces a static site in `out/`, ready for any static host.
+`output: "export"` in `next.config.ts` produces a static site in `out/`, ready for any static host. The live version is deployed at https://sprawdz-vat.michalturbanski.pl.
