@@ -4,7 +4,7 @@ Bulk VAT status checker for Polish companies, built with Next.js (App Router), T
 
 **Live:** https://sprawdz-vat.michalturbanski.pl
 
-Paste a list of NIP numbers, pick a date and the app shows whether each company was an active VAT taxpayer on that day. Data comes from the public [White List of VAT taxpayers](https://wl-api.mf.gov.pl) (Biała lista podatników VAT) run by the Polish Ministry of Finance, queried directly from the browser.
+Paste a list of NIP numbers, pick a date and the app shows whether each company was an active VAT taxpayer on that day. Data comes from the public [White List of VAT taxpayers](https://www.gov.pl/web/kas/api-wykazu-podatnikow-vat) (Biała lista podatników VAT) run by the Polish Ministry of Finance, queried directly from the browser.
 
 ## Development
 
