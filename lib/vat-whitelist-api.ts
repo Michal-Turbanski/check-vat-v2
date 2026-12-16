@@ -3,9 +3,9 @@ import type { VatCheckResult, VatStatus } from "./vat-status";
 
 /**
  * Client for the public "White List" of VAT taxpayers run by the Polish
- * Ministry of Finance. Docs: https://wl-api.mf.gov.pl
+ * Ministry of Finance. Docs: https://www.gov.pl/web/kas/api-wykazu-podatnikow-vat
  */
-const API_URL = "https://wl-api.mf.gov.pl/api/search/nips";
+const API_URL = "https://wykazpodatnikowvat.mf.gov.pl/api/search/nips";
 
 /** The API accepts at most 30 NIPs in a single search request. */
 const MAX_NIPS_PER_REQUEST = 30;
